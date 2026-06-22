@@ -1,0 +1,44 @@
+rules:
+  - id: hardcoded-google-api-key
+    patterns:
+      - pattern: $X = "..."
+      - metavariable-regex:
+          metavariable: $X
+          regex: .*(KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL).*
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(api|auth|secret|token|password|key|credential).*
+    message: >
+      Hardcoded credential detected: '$X' appears to contain a secret.
+      Move secrets to environment variables or Secret Manager.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: security
+      cwe: CWE-798
+
+  - id: hardcoded-gemini-api-key
+    pattern: $KEY = "AIzaSy..."
+    message: >
+      Hardcoded Gemini API key detected. Use os.environ.get('GEMINI_API_KEY') instead.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: security
+      cwe: CWE-798
+
+  - id: no-shell-execution
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run(...)
+          - pattern: subprocess.Popen(...)
+          - pattern: os.system(...)
+          - pattern: eval(...)
+          - pattern: exec(...)
+    message: >
+      Shell execution is prohibited in agent tools. Use the ADK tool interface instead.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: security
+      cwe: CWE-78

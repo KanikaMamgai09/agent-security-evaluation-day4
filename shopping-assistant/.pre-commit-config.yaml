@@ -1,0 +1,15 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: local
+    hooks:
+      - id: semgrep
+        name: Semgrep security scan
+        language: system
+        entry: uv run semgrep --error --config .semgrep/rules.yaml
+        types: [python]
+        pass_filenames: true
