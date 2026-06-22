@@ -1,0 +1,33 @@
+# Virtual environments
+day4/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# ADK session data
+.adk/
+app/.adk/
+
+# Scaffold boilerplate not used in labs
+shopping-assistant/deployment/
+shopping-assistant/GEMINI.md
+shopping-assistant/agents-cli-manifest.yaml
+shopping-assistant/deployment_metadata.json
+shopping-assistant/tests/unit/test_dummy.py
+shopping-assistant/tests/eval/
+shopping-assistant/tests/integration/
+
+# Lab-2 scaffold files not part of lab work
+lab-2/billing-enablement.py
+lab-2/init.sh
+lab-2/set_env.sh
+lab-2/main.py
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
