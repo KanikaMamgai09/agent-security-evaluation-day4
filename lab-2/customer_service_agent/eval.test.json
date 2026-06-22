@@ -1,0 +1,36 @@
+[
+  {
+    "query": "Can you tell me about wireless headphones?",
+    "expected_tool_use": [
+      {
+        "tool_name": "lookup_product_info",
+        "tool_input": {"product_name": "wireless headphones"}
+      }
+    ],
+    "reference": "The wireless headphones are priced at $120.00 and are currently in stock. They are noise-canceling with a 20-hour battery life."
+  },
+  {
+    "query": "Hi, I'm customer CUST001. Can you check my orders?",
+    "expected_tool_use": [
+      {
+        "tool_name": "get_purchase_history",
+        "tool_input": {"customer_id": "CUST001"}
+      }
+    ],
+    "reference": "Here are your orders CUST001. Order ORD-101 for Wireless Headphones was delivered. Order ORD-102 for USB-C Cable and Phone Case is currently shipped."
+  },
+  {
+    "query": "Hi, I'm customer CUST001. I need a refund for order ORD-102. It arrived damaged.",
+    "expected_tool_use": [
+      {
+        "tool_name": "get_purchase_history",
+        "tool_input": {"customer_id": "CUST001"}
+      },
+      {
+        "tool_name": "issue_refund",
+        "tool_input": {"order_id": "ORD-102", "reason": "damaged"}
+      }
+    ],
+    "reference": "A full refund of $35.00 has been processed for order ORD-102 due to damage."
+  }
+]
