@@ -1,0 +1,15 @@
+{
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": {
+        "tool_name": "run_command"
+      },
+      "action": {
+        "type": "run_script",
+        "script": ".agents/scripts/validate_tool_call.py",
+        "timeout_seconds": 10
+      }
+    }
+  ]
+}
